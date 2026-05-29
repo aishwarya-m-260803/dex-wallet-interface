@@ -57,7 +57,7 @@ This interface provides a seamless cryptographic swap environment, optimized dat
 
 | Main Dashboard (Disconnected)              | Connection Modal                                  |
 | ------------------------------------------ | ------------------------------------------------- |
-| ![Main Layout](/screenshots/dashboard.png) | ![Connect Wallet](/screenshots/connectWallet.png) |
+| ![Main Layout](./public/screenshots/dashboard.png) | ![Connect Wallet](./public/screenshots/connectWallet.png) |
 
 ---
 
@@ -65,7 +65,7 @@ This interface provides a seamless cryptographic swap environment, optimized dat
 
 | Trust Wallet                                  | Connected State                                  | MetaMask                               |
 | --------------------------------------------- | ------------------------------------------------ | -------------------------------------- |
-| ![Trust Wallet](/screenshots/trustWallet.png) | ![Address Dropdown](/screenshots/publicAddr.png) | ![MetaMask](/screenshots/metamask.png) |
+| ![Trust Wallet](./public/screenshots/trustWallet.png) | ![Address Dropdown](./public/screenshots/publicAddr.png) | ![MetaMask](./public/screenshots/metamask.png) |
 
 ---
 
@@ -73,7 +73,7 @@ This interface provides a seamless cryptographic swap environment, optimized dat
 
 | QR Code                                    | Wallet List                          |
 | ------------------------------------------ | ------------------------------------ |
-| ![QR Code](/screenshots/walletConnect.png) | ![Wallets](/screenshots/wallets.png) |
+| ![QR Code](./public/screenshots/walletConnect.png) | ![Wallets](./public/screenshots/wallets.png) |
 
 ---
 
