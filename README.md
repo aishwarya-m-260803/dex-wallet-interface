@@ -1,36 +1,168 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NovaSwap: Advanced Web3 DEX Wallet Interface
+
+A modern, high-performance decentralized exchange (DEX) frontend built using **Next.js**, **TypeScript**, and **Tailwind CSS**.
+This interface provides a seamless cryptographic swap environment, optimized data streaming via custom RPC configurations, and an advanced wallet onboarding module designed to eliminate wallet injection conflicts.
+
+---
+
+## Features
+
+### Conflict-Free Wallet Discovery (EIP-6963 Standard)
+
+* Implements the modern **EIP-6963: Multi-Injected Provider Discovery** protocol.
+* Dynamically scans the user's browser environment to extract isolated communication channels for every installed extension.
+* Prevents competing wallet browser extensions (MetaMask, Trust Wallet, Coinbase Wallet) from clashing over the shared `window.ethereum` object.
+
+---
+
+### Universal Mobile Bridge (WalletConnect Protocol)
+
+* Integrates the **WalletConnect Protocol** for seamless mobile wallet connectivity.
+* Uses an optimized client-side rendering flow to avoid Next.js runtime conflicts.
+* Displays a custom **QR Code Modal** allowing connection with **150+ mobile wallets**.
+
+---
+
+### High-Performance RPC Lane
+
+* Connected to **Binance Smart Chain (BSC) Testnet** for safe development.
+* Uses dedicated RPC endpoint:
+
+  ```
+  https://bsc-testnet-rpc.publicnode.com
+  ```
+* Ensures fast and reliable:
+
+  * Wallet balance fetching
+  * Transaction execution
+  * Blockchain state updates
+
+---
+
+### Modern Dark-Mode UI/UX
+
+* Clean, responsive swap interface with neon dark theme.
+* Uses `createPortal` for rendering modals outside layout constraints.
+* Prevents hydration mismatch issues using client-side guards.
+* Wallet dropdown includes:
+
+  * Shortened address (`0x1234...abcd`)
+  * Secure disconnect handling
+
+---
+
+## Interface & User Flow Previews
+
+### 1. Core Onboarding
+
+| Main Dashboard (Disconnected)              | Connection Modal                                  |
+| ------------------------------------------ | ------------------------------------------------- |
+| ![Main Layout](/screenshots/dashboard.png) | ![Connect Wallet](/screenshots/connectWallet.png) |
+
+---
+
+### 2. Browser Extension Integration
+
+| Trust Wallet                                  | Connected State                                  | MetaMask                               |
+| --------------------------------------------- | ------------------------------------------------ | -------------------------------------- |
+| ![Trust Wallet](/screenshots/trustWallet.png) | ![Address Dropdown](/screenshots/publicAddr.png) | ![MetaMask](/screenshots/metamask.png) |
+
+---
+
+### 3. WalletConnect (Mobile Bridge)
+
+| QR Code                                    | Wallet List                          |
+| ------------------------------------------ | ------------------------------------ |
+| ![QR Code](/screenshots/walletConnect.png) | ![Wallets](/screenshots/wallets.png) |
+
+---
+
+## Tech Stack
+
+| Technology         | Purpose                        |
+| ------------------ | ------------------------------ |
+| **Next.js**        | React framework & routing      |
+| **Wagmi v2**       | Web3 state + wallet connectors |
+| **Viem**           | Blockchain interactions        |
+| **TypeScript**     | Type safety                    |
+| **Tailwind CSS**   | Styling                        |
+| **TanStack Query** | Data caching & fetching        |
+
+---
+
+## Project Structure
+
+```
+app/
+├── providers.tsx       # Wagmi + Query + Chain config
+├── layout.tsx          # Root layout
+├── page.tsx            # Swap UI
+
+components/
+├── WalletConnect.tsx   # Wallet logic + modal
+
+public/
+├── screenshots/        # UI images
+
+.env.local              # Environment variables
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/dex-wallet-interface.git
+cd dex-wallet-interface
+```
+
+---
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 3. Setup environment variables
+
+Create `.env.local`:
+
+```env
+NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=626fd5e49b11dbe5c3c7a4222537aeba
+```
+
+---
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Open in browser
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+http://localhost:3000
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Future Enhancements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+*  AMM smart contract integration
+*  TradingView chart integration
+*  Slippage & gas optimization tools
+*  Transaction history tracking
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Aishwarya M**
